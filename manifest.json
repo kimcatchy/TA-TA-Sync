@@ -1,0 +1,47 @@
+{
+    "manifest_version": 3,
+    "name": "TA-TA Sync",
+    "version": "1.0",
+    "description": "Sync live data to TA-TA",
+    "icons": {
+        "16": "icons/icon16.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "permissions": [
+        "storage",
+        "declarativeContent",
+        "cookies"
+    ],
+    "host_permissions": [
+        "https://as.gryphline.com/*",
+        "https://*.skport.com/*"
+    ],
+    "background": {
+        "service_worker": "background.js"
+    },
+    "action": {
+        "default_title": "TA-TA Sync",
+        "default_popup": "popup.html",
+        "default_icon": {
+            "16": "icons/icon16.png",
+            "48": "icons/icon48.png",
+            "128": "icons/icon128.png"
+        }
+    },
+    "options_ui": {
+        "page": "popup.html",
+        "open_in_tab": false
+    },
+    "content_scripts": [
+        {
+            "matches": [
+                "https://end.drzg.win/*",
+                "http://localhost:3000/*"
+            ],
+            "js": [
+                "content.js"
+            ]
+        }
+    ]
+}
